@@ -112,14 +112,15 @@ public:
     }
     IFACEMETHODIMP get_BoundingRectangle(UiaRect* p) override {
         if (!p) return E_POINTER;
-        float scale = static_cast<float>(GetDpiForWindow(root_->Hwnd())) / 96.0f;
-        if (scale <= 0.1f) scale = 1.0f;
-        POINT pt{ static_cast<LONG>(item_.rect.x * scale), static_cast<LONG>(item_.rect.y * scale) };
+        double scale = static_cast<double>(GetDpiForWindow(root_->Hwnd())) / 96.0;
+        if (scale <= 0.1) scale = 1.0;
+        POINT pt{ static_cast<LONG>(static_cast<double>(item_.rect.x) * scale),
+                  static_cast<LONG>(static_cast<double>(item_.rect.y) * scale) };
         ClientToScreen(root_->Hwnd(), &pt);
-        p->left = pt.x;
-        p->top = pt.y;
-        p->width = item_.rect.w * scale;
-        p->height = item_.rect.h * scale;
+        p->left = static_cast<double>(pt.x);
+        p->top = static_cast<double>(pt.y);
+        p->width = static_cast<double>(item_.rect.w) * scale;
+        p->height = static_cast<double>(item_.rect.h) * scale;
         return S_OK;
     }
     IFACEMETHODIMP GetEmbeddedFragmentRoots(SAFEARRAY** p) override {
