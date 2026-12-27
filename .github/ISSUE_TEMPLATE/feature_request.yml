@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest an improvement, visualization, controller, or hardware integration
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What hardware/gaming problem does this solve?
+      placeholder: Describe the timing, calibration, OLED, HDR, or controller scenario.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How should it look or behave inside PhaseScope?
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Privacy / offline constraints
+      description: Confirm this works locally with standard user privileges and zero telemetry.

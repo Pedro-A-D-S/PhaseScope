@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-audit:
+    name: Build, Test & Security Audit (x64)
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up MSVC x64 developer environment
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
+        with:
+          arch: x64
+
+      - name: Configure Release build (CMake + Ninja)
+        shell: cmd
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build PhaseScope, tests, and utilities
+        shell: cmd
+        run: cmake --build build
+
+      - name: Run core unit & security tests
+        shell: cmd
+        run: build\PhaseScopeTests.exe
+
+      - name: Run automated security, PII, PNG & PE mitigation audit
+        shell: pwsh
+        run: ./tools/security_audit.ps1 -ExePath build/PhaseScope.exe
+
+      - name: Configure & build MSVC /analyze static security analysis
+        shell: cmd
+        run: |
+          cmake -B build_analyze -G Ninja -DCMAKE_BUILD_TYPE=Release -DPHASESCOPE_ANALYZE=ON
+          cmake --build build_analyze

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a Security Vulnerability (Private)
+    url: https://github.com/Pedro-A-D-S/PhaseScope/security/advisories/new
+    about: Please report security issues privately using GitHub Security Advisories.
+  - name: Security Policy & Disclosure
+    url: https://github.com/Pedro-A-D-S/PhaseScope/blob/main/SECURITY.md
+    about: Read our full threat model, API inventory, hardening checks, and provenance guide.

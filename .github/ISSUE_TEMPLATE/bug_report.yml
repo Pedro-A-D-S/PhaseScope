@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a rendering, timing, hardware detection, or crash issue in PhaseScope
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! For **security vulnerabilities**, please use a [private Security Advisory](https://github.com/Pedro-A-D-S/PhaseScope/security/advisories/new) instead of a public issue.
+  - type: input
+    id: version
+    attributes:
+      label: PhaseScope version
+      placeholder: "e.g., v1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: OS, GPU, Monitor & Controller
+      placeholder: "e.g., Windows 11 x64, RTX 4090, 240Hz OLED HDR ON, DualSense Edge USB"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to see.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open PhaseScope
+        2. Press ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: extras
+    attributes:
+      label: Screenshots / Additional context
+      description: Attach a PNG snapshot (`Ctrl+Shift+S`) or CLI flags used if applicable.
